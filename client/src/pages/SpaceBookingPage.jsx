@@ -1,36 +1,30 @@
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
-const SpaceBookingPage = () => {
-  const navigate = useNavigate();
-
+function SpaceBookingPage() {
   const [formData, setFormData] = useState({
     space: "",
     date: "",
     startTime: "",
-    endTime: "",
+    endTime: ""
   });
 
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setMessage("");
-    setError("");
 
     if (formData.endTime <= formData.startTime) {
-      setError("End time must be later than start time.");
+      setMessage("End time must be after start time.");
       return;
     }
 
@@ -38,21 +32,23 @@ const SpaceBookingPage = () => {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/bookings`,
+        `${import.meta.env.VITE_API_URL}/space-bookings`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(formData)
         }
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Booking failed");
+        throw new Error(
+          data.message || "Booking failed"
+        );
       }
 
       setMessage("Space booked successfully!");
@@ -61,10 +57,11 @@ const SpaceBookingPage = () => {
         space: "",
         date: "",
         startTime: "",
-        endTime: "",
+        endTime: ""
       });
-    } catch (err) {
-      setError(err.message || "Unable to complete booking.");
+
+    } catch (error) {
+      setMessage(error.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -72,12 +69,14 @@ const SpaceBookingPage = () => {
 
   return (
     <div className="booking-container">
-      <h2>Book a Study Space</h2>
+      <h2>Book a Library Space</h2>
 
-      {message && <p style={{ color: "green" }}>{message}</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      <p>Select your preferred library space and booking time.</p>
+
+      {message && <p>{message}</p>}
 
       <form onSubmit={handleSubmit}>
+
         <div>
           <label>Select Space</label>
 
@@ -88,15 +87,15 @@ const SpaceBookingPage = () => {
             required
           >
             <option value="">Choose a space</option>
-            <option value="Study Room 1">Study Room 1</option>
-            <option value="Study Room 2">Study Room 2</option>
+            <option value="Study Room">Study Room</option>
+            <option value="Discussion Room">Discussion Room</option>
             <option value="Computer Lab">Computer Lab</option>
-            <option value="Meeting Room">Meeting Room</option>
+            <option value="Reading Area">Reading Area</option>
           </select>
         </div>
 
         <div>
-          <label>Date</label>
+          <label>Booking Date</label>
 
           <input
             type="date"
@@ -135,13 +134,10 @@ const SpaceBookingPage = () => {
         <button type="submit" disabled={loading}>
           {loading ? "Booking..." : "Book Space"}
         </button>
-      </form>
 
-      <button onClick={() => navigate("/")}>
-        Back to Home
-      </button>
+      </form>
     </div>
   );
-};
+}
 
 export default SpaceBookingPage;
