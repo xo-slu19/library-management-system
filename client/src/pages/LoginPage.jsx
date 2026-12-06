@@ -1,13 +1,13 @@
 
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
-const LoginPage = () => {
+function LoginPage() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     email: "",
-    password: "",
+    password: ""
   });
 
   const [error, setError] = useState("");
@@ -16,7 +16,7 @@ const LoginPage = () => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     });
   };
 
@@ -31,9 +31,9 @@ const LoginPage = () => {
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "application/json"
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(formData)
         }
       );
 
@@ -43,10 +43,11 @@ const LoginPage = () => {
         throw new Error(data.message || "Login failed");
       }
 
-      const token = data.access_token || data.token;
+      const token =
+        data.access_token || data.accessToken || data.token;
 
       if (!token) {
-        throw new Error("No authentication token received");
+        throw new Error("No authentication token returned");
       }
 
       localStorage.setItem("token", token);
@@ -96,10 +97,11 @@ const LoginPage = () => {
       </form>
 
       <p>
-        Don't have an account? <Link to="/register">Register</Link>
+        Don't have an account?{" "}
+        <Link to="/register">Register here</Link>
       </p>
     </div>
   );
-};
+}
 
 export default LoginPage;
