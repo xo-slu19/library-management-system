@@ -1,8 +1,15 @@
 
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from "react-router-dom";
 
 import { ReadingListProvider } from "./context/ReadingListContext";
+
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import HomePage from "./pages/HomePage";
 import BookDetail from "./pages/BookDetail";
@@ -10,29 +17,40 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import SpaceBookingPage from "./pages/SpaceBookingPage";
 
-import ProtectedRoute from "./components/ProtectedRoute";
-
 function App() {
   return (
     <ReadingListProvider>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
+      <BrowserRouter>
+        <Navbar />
 
-        <Route path="/books/:id" element={<BookDetail />} />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
 
-        <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/books/:id"
+            element={<BookDetail />}
+          />
 
-        <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/login"
+            element={<LoginPage />}
+          />
 
-        <Route
-          path="/space-booking"
-          element={
-            <ProtectedRoute>
-              <SpaceBookingPage />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
+          <Route
+            path="/register"
+            element={<RegisterPage />}
+          />
+
+          <Route
+            path="/space-booking"
+            element={
+              <ProtectedRoute>
+                <SpaceBookingPage />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
     </ReadingListProvider>
   );
 }
