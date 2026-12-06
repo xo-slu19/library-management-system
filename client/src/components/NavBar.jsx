@@ -1,49 +1,38 @@
 
-
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import { useReadingList } from "../context/ReadingListContext";
+import { ReadingListContext } from "../context/ReadingListContext";
 
-const Navbar = () => {
-  const { readingListCount } = useReadingList();
-
-  const isLoggedIn = !!localStorage.getItem("token");
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    window.location.href = "/login";
-  };
+function Navbar() {
+  const { readingList } = useContext(ReadingListContext);
 
   return (
     <nav className="navbar">
-      <h2>
-        <Link to="/">Library Management System</Link>
-      </h2>
+      <Link to="/" className="logo">
+        Library Management
+      </Link>
 
       <div className="nav-links">
         <Link to="/">Home</Link>
 
-        <span>
-          Reading List ({readingListCount})
-        </span>
+        <Link to="/space-booking">
+          Book a Space
+        </Link>
 
-        {isLoggedIn ? (
-          <>
-            <Link to="/space-booking">Book a Space</Link>
+        <Link to="/login">
+          Login
+        </Link>
 
-            <button onClick={handleLogout}>
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Login</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
+        <Link to="/register">
+          Register
+        </Link>
+
+        <Link to="/reading-list">
+          Reading List ({readingList.length})
+        </Link>
       </div>
     </nav>
   );
-};
+}
 
 export default Navbar;
