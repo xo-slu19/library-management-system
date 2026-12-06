@@ -1,14 +1,14 @@
 
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
-const RegisterPage = () => {
+function RegisterPage() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    password: "",
+    password: ""
   });
 
   const [error, setError] = useState("");
@@ -17,7 +17,7 @@ const RegisterPage = () => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]: e.target.value
     });
   };
 
@@ -32,19 +32,22 @@ const RegisterPage = () => {
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "application/json"
           },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(formData)
         }
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Registration failed");
+        throw new Error(
+          data.message || "Registration failed"
+        );
       }
 
-      const token = data.access_token || data.token;
+      const token =
+        data.access_token || data.accessToken || data.token;
 
       if (token) {
         localStorage.setItem("token", token);
@@ -52,6 +55,7 @@ const RegisterPage = () => {
       } else {
         navigate("/login");
       }
+
     } catch (err) {
       setError(err.message || "Something went wrong");
     } finally {
@@ -63,7 +67,9 @@ const RegisterPage = () => {
     <div className="auth-container">
       <h2>Create Account</h2>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && (
+        <p style={{ color: "red" }}>{error}</p>
+      )}
 
       <form onSubmit={handleSubmit}>
         <div>
@@ -73,7 +79,7 @@ const RegisterPage = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="Enter your name"
+            placeholder="Enter your full name"
             required
           />
         </div>
@@ -98,6 +104,7 @@ const RegisterPage = () => {
             value={formData.password}
             onChange={handleChange}
             placeholder="Create a password"
+            minLength={6}
             required
           />
         </div>
@@ -108,10 +115,11 @@ const RegisterPage = () => {
       </form>
 
       <p>
-        Already have an account? <Link to="/login">Login</Link>
+        Already have an account?{" "}
+        <Link to="/login">Login here</Link>
       </p>
     </div>
   );
-};
+}
 
 export default RegisterPage;
